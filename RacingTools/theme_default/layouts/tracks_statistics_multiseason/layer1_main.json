@@ -1,0 +1,188 @@
+{
+    "BlockRoot": {
+        "Name": "mainStack",
+        "BlockType": "stack",
+        "Margin": "{MarginRoot}",
+        "Orientation": "Vertical",
+        "Items": [
+            //header block
+            {
+                "BlockType": "component",
+                "Component": "HeaderBlockMultiseasonComponent",
+                "ComponentOptions": {
+                    "Vars": {
+                        "header": "Tracks statistics",
+                        "subHeader": "/ {TracksStatistics.MultiSeasonName}"
+                    }
+                }
+            },
+
+            //separator
+            {
+                "Name": "separator",
+                "BlockType": "image",
+                "MarginTop": 16,
+                "MarginLeft": 4,
+                "MarginRight": 4,
+                "MarginBottom": 24,
+                "Width": "*",
+                "Source": "separator.png"
+            },
+
+            //table
+            {
+                "Name": "mainTable",
+                "BlockType": "table",
+                "Margin": "{MarginTable}",
+                "TableOptions": {
+                    "ItemsSource": "{TracksStatistics.Tracks}",
+                    "RowSpacing": 16,
+                    "ColSpacing": 4,
+                    "HeaderTemplate": {
+                        "BlockType": "text",
+                        "MarginBottom": 8,
+                        "Style": "TableColumnHeaderStyle"
+                    },
+                    "Columns": [
+                        //track name + flag + logo
+                        {
+                            "Header": "",
+                            "WidthStretch": true,
+                            "Template": {
+                                "BlockType": "stack",
+                                "Orientation": "Horizontal",
+                                "Spacing": 10,
+                                "VerticalAlignment": "Center",
+                                "Items": [
+                                    {
+                                        "BlockType": "image",
+                                        "Height": 36,
+                                        "VerticalAlignment": "Center",
+                                        "ImageOptions": {
+                                            "Path": "{Item.Track.Nation.LogotypePath}",
+                                            "VerticalAlignment": "Center"
+                                        }
+                                    },
+                                    {
+                                        "BlockType": "image",
+                                        "Width": 48,
+                                        "Height": 48,
+                                        "Source": "{Item.Track.LogotypePath}"
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{Item.Track.Name}",
+                                        "VerticalAlignment": "Center",
+                                        "Style": "PrimaryTextStyle"
+                                    }
+                                ]
+                            }
+                        },
+
+                        //events
+                        {
+                            "Header": "Events",
+                            "MarginLeft": 20,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.TotalEvents}",
+                                "HorizontalAlignment": "Center",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //races
+                        {
+                            "Header": "Races",
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.TotalRaces}",
+                                "HorizontalAlignment": "Center",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //seasons
+                        {
+                            "Header": "Seasons",
+                            "MarginLeft": 12,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.SeasonsCount}",
+                                "HorizontalAlignment": "Center",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //race record time
+                        {
+                            "Header": "Race record",
+                            "MarginLeft": 16,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "12, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.RaceDetails.FastestLapTime}",
+                                "HorizontalAlignment": "Center",
+                                "FontName": "{FontNameDefault}",
+                                "FontSize": 20
+                            }
+                        },
+
+                        //race record holder
+                        {
+                            "Header": "Holder",
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "8, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.RaceDetails.FastestLapDriver.Name}",
+                                "HorizontalAlignment": "Left",
+                                "VerticalAlignment": "Center",
+                                "FontName": "{FontNameDefault}",
+                                "FontSize": 20
+                            }
+                        },
+
+                        //qual record time
+                        {
+                            "Header": "Qual record",
+                            "MarginLeft": 16,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "12, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.QualDetails.FastestQualLapTime}",
+                                "HorizontalAlignment": "Center",
+                                "FontName": "{FontNameDefault}",
+                                "FontSize": 20
+                            }
+                        },
+
+                        //qual record holder
+                        {
+                            "Header": "Holder",
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "8, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.QualDetails.FastestQualLapDriver.Name}",
+                                "HorizontalAlignment": "Left",
+                                "VerticalAlignment": "Center",
+                                "FontName": "{FontNameDefault}",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}"
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

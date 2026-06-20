@@ -1,0 +1,380 @@
+{
+    "BlockRoot": {
+        "Name": "mainStack",
+        "BlockType": "stack",
+        "Margin": "{MarginRoot}",
+
+        "Orientation": "Vertical",
+        "Items": [
+            //header block
+            {
+                "BlockType": "component",
+                "Component": "HeaderBlockComponent",
+                "ComponentOptions": {
+                    "Vars": {
+                        "header": "Season Ratings"
+                    }
+                }
+            },
+
+            //separator
+            {
+                "Name": "separator",
+                "BlockType": "image",
+                "MarginTop": 16,
+                "MarginLeft": 4,
+                "MarginRight": 4,
+                "MarginBottom": 24,
+                "Width": "*",
+                "Source": "separator.png"
+            },
+
+            //table
+            {
+                "Name": "mainTable",
+                "BlockType": "table",
+                "Margin": "{MarginTable}",
+                "MarginRight": 100,
+                "TableOptions": {
+                    "ItemsSource": "{DeepRatings.Drivers}",
+                    "RowSpacing": 16,
+                    "ColSpacing": 4,
+                    "HeaderTemplate": {
+                        "BlockType": "text",
+                        "MarginBottom": 8,
+                        "Style": "TableColumnHeaderStyle"
+                    },
+                    "Columns": [
+                        //position
+                        {
+                            "Header": "",
+                            "Template": {
+                                "BlockType": "component",
+                                "Component": "PositionCellComponent",
+                                "ComponentOptions": {
+                                    "Vars": {
+                                        "position": "{Item.Position}"
+                                    }
+                                }
+                            }
+                        },
+
+                        //driver line
+                        {
+                            "Header": "",
+                            "WidthStretch": true,
+                            "Template": {
+                                "BlockType": "component",
+                                "Component": "DriverLineCellComponent"
+                            }
+                        },
+
+                        //race pace rating
+                        {
+                            "Header": "Pace",
+                            "MarginLeft": 24,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "12, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.RacePaceRating.StringValue}",
+                                "Style": "PrimaryNumberStyle",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center",
+                                    "ColorizeRating": {
+                                        "IsEnabled": true,
+                                        "Level": "{Item.DeepRatingsDetails.RacePaceRating.Level}"
+                                    }
+                                }
+                            }
+                        },
+                        //race pace rating change
+                        {
+                            "Header": "",
+                            "MarginLeft": 0,
+                            "Template": {
+                                "BlockType": "text",
+                                "RenderIf": "{Item.DeepRatingsDetails.RacePaceRatingChange, Converter=EmptyObjectToFalse}",
+                                "Padding": "2, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.RacePaceRatingChange}",
+                                "FontName": "{FontNameDefault}",
+                                "FontSize": 20,
+                                "HorizontalAlignment": "Left",
+                                "VerticalAlignment": "Center",
+                                "Foreground": "{ForegroundDarker}",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Item.DeepRatingsDetails.IsRacePaceRatingChangePositive}",
+                                        "Setters": [
+                                            {
+                                                "Property": "Foreground",
+                                                "Value": "#2ECC71"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "Condition": "{Item.DeepRatingsDetails.IsRacePaceRatingChangeNegative}",
+                                        "Setters": [
+                                            {
+                                                "Property": "Foreground",
+                                                "Value": "#E05555"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        },
+
+                        //consistency rating
+                        {
+                            "Header": "Cons",
+                            "MarginLeft": 12,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "12, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.ConsistencyRating.StringValue}",
+                                "Style": "PrimaryNumberStyle",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center",
+                                    "ColorizeRating": {
+                                        "IsEnabled": true,
+                                        "Level": "{Item.DeepRatingsDetails.ConsistencyRating.Level}"
+                                    }
+                                }
+                            }
+                        },
+                        //consistency rating change
+                        {
+                            "Header": "",
+                            "MarginLeft": 0,
+                            "Template": {
+                                "BlockType": "text",
+                                "RenderIf": "{Item.DeepRatingsDetails.ConsistencyRatingChange, Converter=EmptyObjectToFalse}",
+                                "Padding": "2, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.ConsistencyRatingChange}",
+                                "FontName": "{FontNameDefault}",
+                                "FontSize": 20,
+                                "HorizontalAlignment": "Left",
+                                "VerticalAlignment": "Center",
+                                "Foreground": "{ForegroundDarker}",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Item.DeepRatingsDetails.IsConsistencyRatingChangePositive}",
+                                        "Setters": [
+                                            {
+                                                "Property": "Foreground",
+                                                "Value": "#2ECC71"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "Condition": "{Item.DeepRatingsDetails.IsConsistencyRatingChangeNegative}",
+                                        "Setters": [
+                                            {
+                                                "Property": "Foreground",
+                                                "Value": "#E05555"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        },
+
+                        //attack rating
+                        {
+                            "Header": "Atk",
+                            "MarginLeft": 12,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "12, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.AttackRating.StringValue}",
+                                "Style": "PrimaryNumberStyle",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center",
+                                    "ColorizeRating": {
+                                        "IsEnabled": true,
+                                        "Level": "{Item.DeepRatingsDetails.AttackRating.Level}"
+                                    }
+                                }
+                            }
+                        },
+                        //attack rating change
+                        {
+                            "Header": "",
+                            "MarginLeft": 0,
+                            "Template": {
+                                "BlockType": "text",
+                                "RenderIf": "{Item.DeepRatingsDetails.AttackRatingChange, Converter=EmptyObjectToFalse}",
+                                "Padding": "2, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.AttackRatingChange}",
+                                "FontName": "{FontNameDefault}",
+                                "FontSize": 20,
+                                "HorizontalAlignment": "Left",
+                                "VerticalAlignment": "Center",
+                                "Foreground": "{ForegroundDarker}",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Item.DeepRatingsDetails.IsAttackRatingChangePositive}",
+                                        "Setters": [
+                                            {
+                                                "Property": "Foreground",
+                                                "Value": "#2ECC71"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "Condition": "{Item.DeepRatingsDetails.IsAttackRatingChangeNegative}",
+                                        "Setters": [
+                                            {
+                                                "Property": "Foreground",
+                                                "Value": "#E05555"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        },
+
+                        //defense rating
+                        {
+                            "Header": "Def",
+                            "MarginLeft": 12,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "12, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.DefenseRating.StringValue}",
+                                "Style": "PrimaryNumberStyle",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center",
+                                    "ColorizeRating": {
+                                        "IsEnabled": true,
+                                        "Level": "{Item.DeepRatingsDetails.DefenseRating.Level}"
+                                    }
+                                }
+                            }
+                        },
+                        //defense rating change
+                        {
+                            "Header": "",
+                            "MarginLeft": 0,
+                            "Template": {
+                                "BlockType": "text",
+                                "RenderIf": "{Item.DeepRatingsDetails.DefenseRatingChange, Converter=EmptyObjectToFalse}",
+                                "Padding": "2, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.DefenseRatingChange}",
+                                "FontName": "{FontNameDefault}",
+                                "FontSize": 20,
+                                "HorizontalAlignment": "Left",
+                                "VerticalAlignment": "Center",
+                                "Foreground": "{ForegroundDarker}",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Item.DeepRatingsDetails.IsDefenseRatingChangePositive}",
+                                        "Setters": [
+                                            {
+                                                "Property": "Foreground",
+                                                "Value": "#2ECC71"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "Condition": "{Item.DeepRatingsDetails.IsDefenseRatingChangeNegative}",
+                                        "Setters": [
+                                            {
+                                                "Property": "Foreground",
+                                                "Value": "#E05555"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        },
+
+                        //race pace position
+                        {
+                            "Header": "#Pace",
+                            "MarginLeft": 20,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "16, 0",
+                                "FontSize": 32,
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.RacePacePosition, Converter=NumberZeroToEmpty}",
+                                "Foreground": "{ForegroundDarker}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //consistency position
+                        {
+                            "Header": "#Cons",
+                            "MarginLeft": 0,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "16, 0",
+                                "FontSize": 32,
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.ConsistencyPosition, Converter=NumberZeroToEmpty}",
+                                "Foreground": "{ForegroundDarker}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //attack position
+                        {
+                            "Header": "#Atk",
+                            "MarginLeft": 0,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "16, 0",
+                                "FontSize": 32,
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.AttackPosition, Converter=NumberZeroToEmpty}",
+                                "Foreground": "{ForegroundDarker}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //defense position
+                        {
+                            "Header": "#Def",
+                            "MarginLeft": 0,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "16, 0",
+                                "FontSize": 32,
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.DefensePosition, Converter=NumberZeroToEmpty}",
+                                "Foreground": "{ForegroundDarker}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        // ===== RATINGS COUNT =====
+
+                        //events (ratings count)
+                        {
+                            "Header": "Events",
+                            "MarginLeft": 20,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "FontSize": 32,
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.DeepRatingsDetails.RacePaceRatingsCount, Converter=NumberZeroToEmpty}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

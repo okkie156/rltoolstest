@@ -1,0 +1,67 @@
+{
+    "ComponentName": "HeaderBlockMultiseasonComponent",
+    "BlockType": "dock",
+    "Orientation": "Horizontal",
+    "Items": [
+        //headerLeft
+        {
+            "Name": "headerLeftPart",
+            "BlockType": "stack",
+            "Orientation": "Vertical",
+            "Spacing": 12,
+            "HorizontalAlignment": "Left",
+            "Items": [
+                //league name (no season name)
+                {
+                    "BlockType": "text",
+                    "Source": "{Season.LeagueInfo.LeagueName}",
+                    "FontName": "{FontNameWide}",
+                    "FontSize": 20
+                },
+
+                //main header
+                {
+                    "Name": "headerMainContent",
+                    "BlockType": "stack",
+                    "Spacing": 8,
+                    "Items": [
+                        {
+                            "BlockType": "text",
+                            "VerticalAlignment": "Center",
+                            "Source": "<header>",
+                            "FontName": "{FontNameWide}",
+                            "FontSize": 28
+                        },
+
+                        {
+                            "BlockType": "text",
+                            "MarginLeft": 12,
+                            "MarginTop": 4,
+                            "VerticalAlignment": "Center",
+                            "Source": "<subHeader>",
+                            "FontName": "{FontNameWide}",
+                            "FontSize": 18
+                        }
+                    ]
+                }
+            ]
+        },
+
+        //headerRight (logo only, no round/progress info)
+        {
+            "Name": "headerRightPart",
+            "BlockType": "stack",
+            "Orientation": "Vertical",
+            "MarginLeft": 48,
+            "HorizontalAlignment": "Right",
+            "Items": [
+                {
+                    "Name": "leagueLogo",
+                    "BlockType": "image",
+                    "Height": 82,
+                    "Source": "{Season.LeagueInfo.LeagueLogo}"
+                }
+            ]
+        }
+    ]
+}

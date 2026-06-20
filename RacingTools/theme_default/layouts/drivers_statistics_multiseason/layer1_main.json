@@ -1,0 +1,171 @@
+{
+    "BlockRoot": {
+        "Name": "mainStack",
+        "BlockType": "stack",
+        "Margin": "{MarginRoot}",
+        "Orientation": "Vertical",
+        "Items": [
+            //header block
+            {
+                "BlockType": "component",
+                "Component": "HeaderBlockMultiseasonComponent",
+                "ComponentOptions": {
+                    "Vars": {
+                        "header": "Drivers statistics",
+                        "subHeader": "/ {DriversStatistics.MultiSeasonName}"
+                    }
+                }
+            },
+
+            //separator
+            {
+                "Name": "separator",
+                "BlockType": "image",
+                "MarginTop": 16,
+                "MarginLeft": 4,
+                "MarginRight": 4,
+                "MarginBottom": 24,
+                "Width": "*",
+                "Source": "separator.png"
+            },
+
+            //table
+            {
+                "Name": "mainTable",
+                "BlockType": "table",
+                "Margin": "{MarginTable}",
+                "TableOptions": {
+                    "ItemsSource": "{DriversStatistics.Drivers}",
+                    "RowSpacing": 16,
+                    "ColSpacing": 4,
+                    "HeaderTemplate": {
+                        "BlockType": "text",
+                        "MarginBottom": 8,
+                        "Style": "TableColumnHeaderStyle"
+                    },
+                    "Columns": [
+                        //driver line
+                        {
+                            "Header": "",
+                            "WidthStretch": true,
+                            "Template": {
+                                "BlockType": "component",
+                                "Component": "DriverLineCellComponent",
+                                "ComponentOptions": {
+                                    "Vars": {
+                                        "driverName": "{Item.Driver.Name}",
+                                        "driverLogo": "{Item.Driver.LogotypePath}"
+                                    }
+                                }
+                            }
+                        },
+
+                        //races
+                        {
+                            "Header": "Races",
+                            "MarginLeft": 20,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.RacesCount}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //seasons
+                        {
+                            "Header": "Seasons",
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.SeasonsCount}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //titles (championships)
+                        {
+                            "Header": "Titles",
+                            "MarginLeft": 12,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.StandingsDetails.Championships, Converter=NumberZeroToEmpty}",
+                                "Foreground": "{Standings1stCountForeground}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //wins
+                        {
+                            "Header": "Wins",
+                            "MarginLeft": 12,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.Wins, Converter=NumberZeroToEmpty}",
+                                "Foreground": "{Standings1stCountForeground}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //podiums
+                        {
+                            "Header": "Podiums",
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.Podiums, Converter=NumberZeroToEmpty}",
+                                "Foreground": "{Standings3rdCountForeground}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //poles
+                        {
+                            "Header": "Poles",
+                            "MarginLeft": 12,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.Poles, Converter=NumberZeroToEmpty}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //avg race finish position
+                        {
+                            "Header": "Avg Finish",
+                            "MarginLeft": 12,
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.PositionsDetails.AverageRacePosition}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        },
+
+                        //best race position
+                        {
+                            "Header": "Best",
+                            "Template": {
+                                "BlockType": "text",
+                                "Padding": "24, 0",
+                                "Background": "{BackgroundDefault}",
+                                "Source": "{Item.PositionsDetails.BestRacePosition, Converter=NumberZeroToEmpty}",
+                                "Style": "PrimaryNumberStyle"
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

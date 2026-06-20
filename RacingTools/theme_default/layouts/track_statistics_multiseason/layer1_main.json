@@ -1,0 +1,431 @@
+{
+    "BlockRoot": {
+        "Name": "mainStack",
+        "BlockType": "stack",
+        "Margin": "{MarginRoot}",
+        "Orientation": "Vertical",
+        "Items": [
+            //header block
+            {
+                "BlockType": "component",
+                "Component": "HeaderBlockMultiseasonComponent",
+                "ComponentOptions": {
+                    "Vars": {
+                        "header": "Track statistics",
+                        "subHeader": "/ {TrackStatistics.MultiSeasonName}"
+                    }
+                }
+            },
+
+            //separator
+            {
+                "Name": "separator",
+                "BlockType": "image",
+                "MarginTop": 16,
+                "MarginLeft": 4,
+                "MarginRight": 4,
+                "MarginBottom": 20,
+                "Width": "*",
+                "Source": "separator.png"
+            },
+
+            //track identity block
+            {
+                "Name": "trackIdentity",
+                "BlockType": "stack",
+                "Orientation": "Horizontal",
+                "VerticalAlignment": "Center",
+                "Items": [
+                    //country flag
+                    {
+                        "BlockType": "image",
+                        "Height": 52,
+                        "MarginRight": 14,
+                        "VerticalAlignment": "Center",
+                        "ImageOptions": {
+                            "Path": "{TrackStatistics.Track.Nation.LogotypePath}",
+                            "VerticalAlignment": "Center"
+                        }
+                    },
+                    //track name
+                    {
+                        "BlockType": "text",
+                        "Source": "{TrackStatistics.Track.Name}",
+                        "VerticalAlignment": "Center",
+                        "FontName": "{FontNameWide}",
+                        "FontSize": 44
+                    },
+                    //country name
+                    {
+                        "BlockType": "text",
+                        "MarginLeft": 20,
+                        "Source": "{TrackStatistics.Track.CountryName}",
+                        "Foreground": "#555555",
+                        "VerticalAlignment": "Center",
+                        "FontName": "{FontNameDefault}",
+                        "FontSize": 24
+                    }
+                ]
+            },
+
+            //career highlights bar
+            {
+                "Name": "highlights",
+                "BlockType": "stack",
+                "MarginTop": 28,
+                "Padding": "20, 14",
+                "Background": "{BackgroundDefault}",
+                "Orientation": "Horizontal",
+                "Spacing": 28,
+                "Items": [
+                    //left group: participation
+                    {
+                        "BlockType": "stack",
+                        "Orientation": "Horizontal",
+                        "Spacing": 28,
+                        "Items": [
+                            //seasons
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{TrackStatistics.SeasonsCount}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Seasons",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            },
+                            //events
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{TrackStatistics.TotalEvents}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Events",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            },
+                            //races
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{TrackStatistics.TotalRaces}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Races",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            },
+                            //qualifications
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{TrackStatistics.TotalQualifications}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Quals",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+
+                    //separator between groups
+                    {
+                        "BlockType": "text",
+                        "Source": "|",
+                        "FontName": "{FontNameDefault}",
+                        "FontSize": 36,
+                        "Foreground": "#333333",
+                        "VerticalAlignment": "Center"
+                    },
+
+                    //right group: dates
+                    {
+                        "BlockType": "stack",
+                        "Orientation": "Horizontal",
+                        "VerticalAlignment": "Center",
+                        "Spacing": 28,
+                        "Items": [
+                            //first visit
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{TrackStatistics.FirstVisitDate}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 22
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "First visit",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            },
+                            //last visit
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{TrackStatistics.LastVisitDate}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 22
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Last visit",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+
+            //cards row 1: Race + Qualifying + Records
+            {
+                "Name": "cardsRow1",
+                "BlockType": "stack",
+                "MarginTop": 24,
+                "Orientation": "Horizontal",
+                "Spacing": 12,
+                "Items": [
+                    // Card: Race
+                    {
+                        "Name": "cardRace",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "Width": "*",
+                        "Padding": "16, 14",
+                        "Background": "{BackgroundDefault}",
+                        "Spacing": 12,
+                        "Items": [
+                            {
+                                "BlockType": "text",
+                                "Source": "Race",
+                                "FontName": "{FontNameWide}",
+                                "FontSize": 15,
+                                "Foreground": "{Standings1stCountForeground}",
+                                "MarginBottom": 6
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Fastest lap", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RaceDetails.FastestLapTime}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Record holder", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RaceDetails.FastestLapDriver.Name}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Record season", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RaceDetails.FastestLapSeasonName}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Most wins", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RaceDetails.MostWinsDriver.Name} ({TrackStatistics.RaceDetails.MostWinsDriverCount})", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Most podiums", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RaceDetails.MostPodiumsDriver.Name} ({TrackStatistics.RaceDetails.MostPodiumsDriverCount})", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Avg duration", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RaceDetails.AvgDuration}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            }
+                        ]
+                    },
+
+                    // Card: Qualifying
+                    {
+                        "Name": "cardQualifying",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "Width": "*",
+                        "Padding": "16, 14",
+                        "Background": "{BackgroundDefault}",
+                        "Spacing": 12,
+                        "Items": [
+                            {
+                                "BlockType": "text",
+                                "Source": "Qualifying",
+                                "FontName": "{FontNameWide}",
+                                "FontSize": 15,
+                                "Foreground": "{StandingsPoleCountForeground}",
+                                "MarginBottom": 6
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Fastest qual", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.QualDetails.FastestQualLapTime}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Record holder", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.QualDetails.FastestQualLapDriver.Name}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Record season", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.QualDetails.FastestQualLapSeasonName}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Most poles", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.QualDetails.MostPolesDriver.Name} ({TrackStatistics.QualDetails.MostPolesDriverCount})", "Foreground": "{StandingsPoleCountForeground}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            }
+                        ]
+                    },
+
+                    // Card: Records
+                    {
+                        "Name": "cardRecords",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "Width": "*",
+                        "Padding": "16, 14",
+                        "Background": "{BackgroundDefault}",
+                        "Spacing": 12,
+                        "Items": [
+                            {
+                                "BlockType": "text",
+                                "Source": "Records",
+                                "FontName": "{FontNameWide}",
+                                "FontSize": 15,
+                                "Foreground": "{Standings3rdCountForeground}",
+                                "MarginBottom": 6
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Closest win", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RecordsDetails.ClosestWinMargin}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Largest win", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RecordsDetails.LargestWinMargin}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Safety cars", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RecordsDetails.TotalSafetyCars}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Virtual SC", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RecordsDetails.TotalVirtualSafetyCars}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Avg pitstops", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RaceDetails.AvgPitstops}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Condition": "{TrackStatistics.RaceDetails.IsHaveOvertakesData}",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Avg overtakes", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{TrackStatistics.RaceDetails.AvgOvertakes}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

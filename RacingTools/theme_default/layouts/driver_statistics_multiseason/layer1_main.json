@@ -1,0 +1,791 @@
+﻿{
+    "BlockRoot": {
+        "Name": "mainStack",
+        "BlockType": "stack",
+        "Margin": "{MarginRoot}",
+        "Orientation": "Vertical",
+        "Items": [
+            //header block
+            {
+                "BlockType": "component",
+                "Component": "HeaderBlockMultiseasonComponent",
+                "ComponentOptions": {
+                    "Vars": {
+                        "header": "Driver statistics",
+                        "subHeader": "/ {DriverStatistics.MultiSeasonName}"
+                    }
+                }
+            },
+
+            //separator
+            {
+                "Name": "separator",
+                "BlockType": "image",
+                "MarginTop": 16,
+                "MarginLeft": 4,
+                "MarginRight": 4,
+                "MarginBottom": 20,
+                "Width": "*",
+                "Source": "separator.png"
+            },
+
+            //driver identity block
+            {
+                "Name": "driverIdentity",
+                "BlockType": "stack",
+                "Orientation": "Horizontal",
+                "VerticalAlignment": "Center",
+                "Items": [
+                    //nationality flag
+                    {
+                        "BlockType": "image",
+                        "Height": 52,
+                        "MarginRight": 14,
+                        "VerticalAlignment": "Center",
+                        "ImageOptions": {
+                            "Path": "{DriverStatistics.Driver.Nationality.LogotypePath}",
+                            "VerticalAlignment": "Center"
+                        }
+                    },
+                    //driver name
+                    {
+                        "BlockType": "text",
+                        "Source": "{DriverStatistics.Driver.Name}",
+                        "VerticalAlignment": "Center",
+                        "FontName": "{FontNameWide}",
+                        "FontSize": 44
+                    },
+                    //icon badges
+                    {
+                        "BlockType": "itemstack",
+                        "Spacing": 4,
+                        "MarginLeft": 8,
+                        "MarginTop": 4,
+                        "ItemStackOptions": {
+                            "ItemSource": "{DriverStatistics.Driver.BadgeImages}",
+                            "ItemTemplate": {
+                                "BlockType": "image",
+                                "Height": 22,
+                                "Source": "{Item}"
+                            }
+                        }
+                    },
+                    //race number
+                    {
+                        "BlockType": "text",
+                        "MarginLeft": 20,
+                        "Source": "#{DriverStatistics.Driver.RaceNumber}",
+                        "Foreground": "#444444",
+                        "VerticalAlignment": "Center",
+                        "FontName": "{FontNameDefault}",
+                        "FontSize": 44
+                    }
+                ]
+            },
+
+            //career highlights bar
+            {
+                "Name": "careerHighlights",
+                "BlockType": "stack",
+                "MarginTop": 28,
+                "Padding": "20, 14",
+                "Background": "{BackgroundDefault}",
+                "Orientation": "Horizontal",
+                "Spacing": 28,
+                "Items": [
+                    //left group: participation
+                    {
+                        "BlockType": "stack",
+                        "Orientation": "Horizontal",
+                        "Spacing": 28,
+                        "Items": [
+                            //seasons
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{DriverStatistics.SeasonsCount}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Seasons",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            },
+                            //races
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{DriverStatistics.RacesCount}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Races",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            },
+                            //events
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{DriverStatistics.EventsCount}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Events",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+
+                    //separator between groups
+                    {
+                        "BlockType": "text",
+                        "Source": "|",
+                        "FontName": "{FontNameDefault}",
+                        "FontSize": 36,
+                        "Foreground": "#333333",
+                        "VerticalAlignment": "Center"
+                    },
+
+                    //right group: achievements
+                    {
+                        "BlockType": "stack",
+                        "Orientation": "Horizontal",
+                        "Spacing": 28,
+                        "Items": [
+                            //wins
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{DriverStatistics.Wins}",
+                                        "Foreground": "{Standings1stCountForeground}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Wins",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            },
+                            //podiums
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{DriverStatistics.Podiums}",
+                                        "Foreground": "{Standings3rdCountForeground}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Podiums",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            },
+                            //poles
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{DriverStatistics.Poles}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Poles",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            },
+                            //titles
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{DriverStatistics.StandingsDetails.Championships}",
+                                        "Foreground": "{Standings1stCountForeground}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Titles",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            },
+                            //total points
+                            {
+                                "BlockType": "stack",
+                                "Orientation": "Vertical",
+                                "HorizontalAlignment": "Center",
+                                "Spacing": 2,
+                                "Items": [
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{DriverStatistics.TotalPoints}",
+                                        "Foreground": "{StandingsPointsForeground}",
+                                        "HorizontalAlignment": "Center",
+                                        "FontName": "{FontNameBold}",
+                                        "FontSize": 36
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "Points",
+                                        "HorizontalAlignment": "Center",
+                                        "Style": "TableColumnHeaderStyle"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+
+            //cards row 1: Races + Qualifying + Points
+            {
+                "Name": "cardsRow1",
+                "BlockType": "stack",
+                "MarginTop": 24,
+                "Orientation": "Horizontal",
+                "Spacing": 12,
+                "Items": [
+                    // Card: Races
+                    {
+                        "Name": "cardRaces",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "Width": "*",
+                        "Padding": "16, 14",
+                        "Background": "{BackgroundDefault}",
+                        "Spacing": 12,
+                        "Items": [
+                            {
+                                "BlockType": "text",
+                                "Source": "Races",
+                                "FontName": "{FontNameWide}",
+                                "FontSize": 15,
+                                "Foreground": "{Standings3rdCountForeground}",
+                                "MarginBottom": 6
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Best finish", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "P{DriverStatistics.PositionsDetails.BestRacePosition}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Worst finish", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "P{DriverStatistics.PositionsDetails.WorstRacePosition}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Avg finish", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PositionsDetails.AverageRacePosition}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Top 5", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PositionsDetails.Top5}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Top 10", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PositionsDetails.Top10}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Avg pos change", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PositionsDetails.AveragePositionChange}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            }
+                        ]
+                    },
+
+                    // Card: Qualifying
+                    {
+                        "Name": "cardQualifying",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "Width": "*",
+                        "Padding": "16, 14",
+                        "Background": "{BackgroundDefault}",
+                        "Spacing": 12,
+                        "Items": [
+                            {
+                                "BlockType": "text",
+                                "Source": "Qualifying",
+                                "FontName": "{FontNameWide}",
+                                "FontSize": 15,
+                                "Foreground": "{StandingsPoleCountForeground}",
+                                "MarginBottom": 6
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Best qual", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "P{DriverStatistics.PositionsDetails.BestQualPosition}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Worst qual", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "P{DriverStatistics.PositionsDetails.WorstQualPosition}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Avg qual", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PositionsDetails.AverageQualPosition}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Poles", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.Poles}", "Foreground": "{StandingsPoleCountForeground}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Front rows", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PositionsDetails.FrontRowStarts}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Avg grid", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PositionsDetails.AverageGridPosition}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            }
+                        ]
+                    },
+
+                    // Card: Points
+                    {
+                        "Name": "cardPoints",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "Width": "*",
+                        "Padding": "16, 14",
+                        "Background": "{BackgroundDefault}",
+                        "Spacing": 12,
+                        "Items": [
+                            {
+                                "BlockType": "text",
+                                "Source": "Points",
+                                "FontName": "{FontNameWide}",
+                                "FontSize": 15,
+                                "Foreground": "{StandingsPointsForeground}",
+                                "MarginBottom": 6
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Total", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.TotalPoints}", "Foreground": "{StandingsPointsForeground}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Per season", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PointsDetails.AveragePointsPerSeason}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Per race", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PointsDetails.AveragePointsPerRace}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Best season", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PointsDetails.BestSeasonPoints}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Best race", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PointsDetails.BestRacePoints}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Scoring rate", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.PointsDetails.ScoringRatePercent}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+
+            //cards row 2: Championship + Discipline + Participation
+            {
+                "Name": "cardsRow2",
+                "BlockType": "stack",
+                "MarginTop": 12,
+                "Orientation": "Horizontal",
+                "Spacing": 12,
+                "Items": [
+                    // Card: Championship
+                    {
+                        "Name": "cardChampionship",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "Width": "*",
+                        "Padding": "16, 14",
+                        "Background": "{BackgroundDefault}",
+                        "Spacing": 12,
+                        "Items": [
+                            {
+                                "BlockType": "text",
+                                "Source": "Championship",
+                                "FontName": "{FontNameWide}",
+                                "FontSize": 15,
+                                "Foreground": "{Standings1stCountForeground}",
+                                "MarginBottom": 6
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Titles", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.StandingsDetails.Championships}", "Foreground": "{Standings1stCountForeground}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Best position", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "P{DriverStatistics.StandingsDetails.BestStandingsPosition}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Avg position", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.StandingsDetails.AverageStandingsPosition}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Runner-ups", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.StandingsDetails.RunnerUpFinishes}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Top 3 finishes", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.StandingsDetails.TopThreeFinishes}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Rounds leading", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.StandingsDetails.TotalRoundsLeading}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            }
+                        ]
+                    },
+
+                    // Card: Discipline
+                    {
+                        "Name": "cardDiscipline",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "Width": "*",
+                        "Padding": "16, 14",
+                        "Background": "{BackgroundDefault}",
+                        "Spacing": 12,
+                        "Items": [
+                            {
+                                "BlockType": "text",
+                                "Source": "Discipline",
+                                "FontName": "{FontNameWide}",
+                                "FontSize": 15,
+                                "Foreground": "{ForegroundDarker}",
+                                "MarginBottom": 6
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Clean race %", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.DisciplineDetails.CleanRacePercent}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Reliability", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.DisciplineDetails.ReliabilityPercent}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "DNFs", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.DisciplineDetails.DnfCount}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "DSQs", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.DisciplineDetails.DsqCount}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Penalty pts", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.DisciplineDetails.TotalPenaltyPoints}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            },
+                            {
+                                "BlockType": "dock",
+                                "Items": [
+                                    { "BlockType": "text", "HorizontalAlignment": "Left", "Source": "Clean count", "FontName": "{FontNameDefault}", "FontSize": 18, "Foreground": "{ForegroundDarker}" },
+                                    { "BlockType": "text", "HorizontalAlignment": "Right", "MarginLeft": 32, "Source": "{DriverStatistics.DisciplineDetails.CleanRacesCount}", "FontName": "{FontNameDefault}", "FontSize": 22 }
+                                ]
+                            }
+                        ]
+                    },
+
+                    // Card: Participation
+                    {
+                        "Name": "cardParticipation",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "Width": "*",
+                        "Padding": "16, 14",
+                        "Background": "{BackgroundDefault}",
+                        "Spacing": 12,
+                      "Items": [
+                        {
+                          "BlockType": "text",
+                          "Source": "Participation",
+                          "FontName": "{FontNameWide}",
+                          "FontSize": 15,
+                          "Foreground": "{ForegroundDarker}",
+                          "MarginBottom": 6
+                        },
+                        {
+                          "BlockType": "dock",
+                          "Items": [
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Left",
+                              "Source": "Seasons",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 18,
+                              "Foreground": "{ForegroundDarker}"
+                            },
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Right",
+                              "MarginLeft": 32,
+                              "Source": "{DriverStatistics.ParticipationDetails.SeasonsParticipated}",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 22
+                            }
+                          ]
+                        },
+                        {
+                          "BlockType": "dock",
+                          "Items": [
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Left",
+                              "Source": "Events",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 18,
+                              "Foreground": "{ForegroundDarker}"
+                            },
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Right",
+                              "MarginLeft": 32,
+                              "Source": "{DriverStatistics.ParticipationDetails.TotalEvents}",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 22
+                            }
+                          ]
+                        },
+                        {
+                          "BlockType": "dock",
+                          "Items": [
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Left",
+                              "Source": "Races",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 18,
+                              "Foreground": "{ForegroundDarker}"
+                            },
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Right",
+                              "MarginLeft": 32,
+                              "Source": "{DriverStatistics.ParticipationDetails.TotalMajorRaces}",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 22
+                            }
+                          ]
+                        },
+                        {
+                          "BlockType": "dock",
+                          "Items": [
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Left",
+                              "Source": "Finished",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 18,
+                              "Foreground": "{ForegroundDarker}"
+                            },
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Right",
+                              "MarginLeft": 32,
+                              "Source": "{DriverStatistics.ParticipationDetails.TotalRacesFinished}",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 22
+                            }
+                          ]
+                        },
+                        {
+                          "BlockType": "dock",
+                          "Items": [
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Left",
+                              "Source": "Completion",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 18,
+                              "Foreground": "{ForegroundDarker}"
+                            },
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Right",
+                              "MarginLeft": 32,
+                              "Source": "{DriverStatistics.ParticipationDetails.RaceCompletionRatePercent}",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 22
+                            }
+                          ]
+                        },
+
+
+                        {
+                          "BlockType": "dock",
+                          "Items": [
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Left",
+                              "Source": "Qualifications",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 18,
+                              "Foreground": "{ForegroundDarker}"
+                            },
+                            {
+                              "BlockType": "text",
+                              "HorizontalAlignment": "Right",
+                              "MarginLeft": 32,
+                              "Source": "{DriverStatistics.ParticipationDetails.TotalMajorQuals}",
+                              "FontName": "{FontNameDefault}",
+                              "FontSize": 22
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                ]
+            }
+        ]
+    }
+}

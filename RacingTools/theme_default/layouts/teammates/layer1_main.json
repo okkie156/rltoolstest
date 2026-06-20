@@ -1,0 +1,890 @@
+{
+    "BlockRoot": {
+        "Name": "mainStack",
+        "BlockType": "stack",
+        "Margin": "{MarginRoot}",
+        "Orientation": "Vertical",
+        "Items": [
+            //header block
+            {
+                "BlockType": "component",
+                "Component": "HeaderBlockComponent",
+                "ComponentOptions": {
+                    "Vars": {
+                        "header": "Teammates"
+                    }
+                }
+            },
+
+            //separator
+            {
+                "Name": "separator",
+                "BlockType": "image",
+                "MarginTop": 16,
+                "MarginLeft": 4,
+                "MarginRight": 4,
+                "MarginBottom": 24,
+                "Width": "*",
+                "Source": "separator.png"
+            },
+
+            //MAIN COMPARISON AREA
+            {
+                "Name": "mainContent",
+                "BlockType": "dock",
+                "Items": [
+                    //LEFT COLUMN: DRIVER 1
+                    {
+                        "Name": "driver1Column",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "HorizontalAlignment": "Left",
+                        "Width": 600,
+                        "RenderIf": "{Teammates.Driver1.IsExist}",
+                        "Spacing": 4,
+                        "Items": [
+                            //Driver 1 Header
+                            {
+                                "Name": "driver1Header",
+                                "BlockType": "dock",
+                                "Height": 90,
+                                "Background": "#20151515",
+                                "ColorizeBackground": {
+                                    "Enabled": true,
+                                    "Color": "{Teammates.Team.Color}",
+                                    "BlendPercentage": 12
+                                },
+                                "Items": [
+                                    //team color bar
+                                    {
+                                        "BlockType": "shape",
+                                        "Width": 5,
+                                        "StretchHeight": true,
+                                        "HorizontalAlignment": "Left",
+                                        "ShapeOptions": {
+                                            "ShapeType": "rectangle",
+                                            "Fill": "{Teammates.Team.Color}"
+                                        }
+                                    },
+                                    //driver info
+                                    {
+                                        "BlockType": "stack",
+                                        "Orientation": "Vertical",
+                                        "HorizontalAlignment": "Center",
+                                        "VerticalAlignment": "Center",
+                                        "Items": [
+                                            //flag + name
+                                            {
+                                                "BlockType": "stack",
+                                                "Spacing": 12,
+                                                "HorizontalAlignment": "Center",
+                                                "Items": [
+                                                    {
+                                                        "BlockType": "image",
+                                                        "Height": 32,
+                                                        "VerticalAlignment": "Center",
+                                                        "Source": "{Teammates.Driver1.Driver.Nationality.LogotypePath}"
+                                                    },
+                                                    {
+                                                        "BlockType": "text",
+                                                        "Source": "{Teammates.Driver1.Driver.Name}",
+                                                        "VerticalAlignment": "Center",
+                                                        "FontName": "{FontNameBold}",
+                                                        "FontSize": 32
+                                                    }
+                                                ]
+                                            },
+                                            //race number
+                                            {
+                                                "BlockType": "text",
+                                                "Source": "# {Teammates.Driver1.Driver.RaceNumber}",
+                                                "FontSize": 18,
+                                                "Foreground": "{ForegroundDarker}",
+                                                "MarginTop": 4,
+                                                "HorizontalAlignment": "Center",
+                                                "TextOptions": {
+                                                    "HorizontalAlignment": "Center"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+
+                            //Driver 1 Stats
+
+                            //team points
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "MarginTop": 8,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.TeamPoints}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsTeamPointsBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsTeamPointsBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //events for team
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.EventsForTeam}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsEventsForTeamBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsEventsForTeamBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //races for team
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.RacesForTeam}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsRacesForTeamBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsRacesForTeamBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //quals for team
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.QualsForTeam}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsQualsForTeamBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsQualsForTeamBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+
+                            //race wins (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.RaceH2H.WinsString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.RaceH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.RaceH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //qual wins (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.QualH2H.WinsString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.QualH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.QualH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //race win % (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.RaceH2H.WinPercentageString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.RaceH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.RaceH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //qual win % (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.QualH2H.WinPercentageString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.QualH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.QualH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+
+                            //race wins (absolute)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.AbsoluteRaceH2H.WinsString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.AbsoluteRaceH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.AbsoluteRaceH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //qual wins (absolute)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.AbsoluteQualH2H.WinsString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.AbsoluteQualH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.AbsoluteQualH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+
+                            //best race position
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.BestRacePosition, Converter=NumberZeroToEmpty}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsBestRacePositionBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsBestRacePositionBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //best qual position
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver1.BestQualPosition, Converter=NumberZeroToEmpty}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsBestQualPositionBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver1.IsBestQualPositionBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+
+                    //RIGHT COLUMN: DRIVER 2
+                    {
+                        "Name": "driver2Column",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "HorizontalAlignment": "Right",
+                        "Width": 600,
+                        "RenderIf": "{Teammates.Driver2.IsExist}",
+                        "Spacing": 4,
+                        "Items": [
+                            //Driver 2 Header
+                            {
+                                "Name": "driver2Header",
+                                "BlockType": "dock",
+                                "Height": 90,
+                                "Background": "#20151515",
+                                "ColorizeBackground": {
+                                    "Enabled": true,
+                                    "Color": "{Teammates.Team.Color}",
+                                    "BlendPercentage": 12
+                                },
+                                "Items": [
+                                    //team color bar
+                                    {
+                                        "BlockType": "shape",
+                                        "Width": 5,
+                                        "StretchHeight": true,
+                                        "HorizontalAlignment": "Left",
+                                        "ShapeOptions": {
+                                            "ShapeType": "rectangle",
+                                            "Fill": "{Teammates.Team.Color}"
+                                        }
+                                    },
+                                    //driver info
+                                    {
+                                        "BlockType": "stack",
+                                        "Orientation": "Vertical",
+                                        "HorizontalAlignment": "Center",
+                                        "VerticalAlignment": "Center",
+                                        "Items": [
+                                            //flag + name
+                                            {
+                                                "BlockType": "stack",
+                                                "Spacing": 12,
+                                                "HorizontalAlignment": "Center",
+                                                "Items": [
+                                                    {
+                                                        "BlockType": "image",
+                                                        "Height": 32,
+                                                        "VerticalAlignment": "Center",
+                                                        "Source": "{Teammates.Driver2.Driver.Nationality.LogotypePath}"
+                                                    },
+                                                    {
+                                                        "BlockType": "text",
+                                                        "Source": "{Teammates.Driver2.Driver.Name}",
+                                                        "VerticalAlignment": "Center",
+                                                        "FontName": "{FontNameBold}",
+                                                        "FontSize": 32
+                                                    }
+                                                ]
+                                            },
+                                            //race number
+                                            {
+                                                "BlockType": "text",
+                                                "Source": "# {Teammates.Driver2.Driver.RaceNumber}",
+                                                "FontSize": 18,
+                                                "Foreground": "{ForegroundDarker}",
+                                                "MarginTop": 4,
+                                                "HorizontalAlignment": "Center",
+                                                "TextOptions": {
+                                                    "HorizontalAlignment": "Center"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+
+                            //Driver 2 Stats
+
+                            //team points
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "MarginTop": 8,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.TeamPoints}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsTeamPointsBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsTeamPointsBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //events for team
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.EventsForTeam}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsEventsForTeamBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsEventsForTeamBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //races for team
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.RacesForTeam}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsRacesForTeamBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsRacesForTeamBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //quals for team
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.QualsForTeam}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsQualsForTeamBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsQualsForTeamBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+
+                            //race wins (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.RaceH2H.WinsString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.RaceH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.RaceH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //qual wins (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.QualH2H.WinsString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.QualH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.QualH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //race win % (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.RaceH2H.WinPercentageString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.RaceH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.RaceH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //qual win % (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.QualH2H.WinPercentageString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.QualH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.QualH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+
+                            //race wins (absolute)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.AbsoluteRaceH2H.WinsString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.AbsoluteRaceH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.AbsoluteRaceH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //qual wins (absolute)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.AbsoluteQualH2H.WinsString}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.AbsoluteQualH2H.IsWinning}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.AbsoluteQualH2H.IsWinning, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+
+                            //best race position
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.BestRacePosition, Converter=NumberZeroToEmpty}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsBestRacePositionBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsBestRacePositionBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            },
+                            //best qual position
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "Padding": "24, 0",
+                                "Source": "{Teammates.Driver2.BestQualPosition, Converter=NumberZeroToEmpty}",
+                                "Style": "PrimaryNumberStyle",
+                                "Triggers": [
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsBestQualPositionBest}",
+                                        "Property": "Foreground",
+                                        "Value": "#4CAF50"
+                                    },
+                                    {
+                                        "Condition": "{Teammates.Driver2.IsBestQualPositionBest, Converter=BoolReverse}",
+                                        "Property": "Foreground",
+                                        "Value": "#E57373"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+
+                    //CENTER COLUMN: TEAM LOGO + NAME + STAT LABELS
+                    {
+                        "Name": "centerColumn",
+                        "BlockType": "stack",
+                        "Orientation": "Vertical",
+                        "HorizontalAlignment": "Center",
+                        "Spacing": 4,
+                        "Items": [
+                            //team logo + name
+                            {
+                                "BlockType": "stack",
+                                "Height": 90,
+                                "HorizontalAlignment": "Center",
+                                "VerticalAlignment": "Center",
+                                "Spacing": 12,
+                                "Items": [
+                                    {
+                                        "BlockType": "image",
+                                        "Height": 56,
+                                        "VerticalAlignment": "Center",
+                                        "Source": "{Teammates.Team.LogotypePath}"
+                                    },
+                                    {
+                                        "BlockType": "text",
+                                        "Source": "{Teammates.Team.Name}",
+                                        "VerticalAlignment": "Center",
+                                        "FontSize": 24,
+                                        "FontName": "{FontNameDefault}"
+                                    }
+                                ]
+                            },
+
+                            //Labels
+
+                            //team points
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "MarginTop": 8,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Team Points]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            },
+                            //events for team
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Events for Team]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            },
+                            //races for team
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Races for Team]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            },
+                            //quals for team
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Quals for Team]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            },
+
+                            //race wins (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Race Wins (H2H)]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            },
+                            //qual wins (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Qual Wins (H2H)]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            },
+                            //race win % (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Race Win % (H2H)]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            },
+                            //qual win % (H2H)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Qual Win % (H2H)]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            },
+
+                            //race wins (absolute)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Race Wins (Absolute)]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            },
+                            //qual wins (absolute)
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Qual Wins (Absolute)]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            },
+
+                            //best race position
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Best Race Position]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            },
+                            //best qual position
+                            {
+                                "BlockType": "text",
+                                "Height": 52,
+                                "VerticalAlignment": "Center",
+                                "HorizontalAlignment": "Center",
+                                "Source": "[Best Qual Position]",
+                                "FontSize": 20,
+                                "Foreground": "{ForegroundDarker}",
+                                "TextOptions": {
+                                    "HorizontalAlignment": "Center"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

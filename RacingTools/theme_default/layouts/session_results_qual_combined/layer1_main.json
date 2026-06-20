@@ -1,0 +1,229 @@
+{
+  "BlockRoot": {
+    "Name": "mainStack",
+    "BlockType": "stack",
+    "Margin": "{MarginRoot}",
+    "Orientation": "Vertical",
+    "Items": [
+      //header block
+      {
+        "BlockType": "component",
+        "Component": "HeaderBlockSessionComponent"
+      },
+
+      //separator
+      {
+        "Name": "separator",
+        "BlockType": "image",
+        "MarginTop": 16,
+        "MarginLeft": 4,
+        "MarginRight": 4,
+        "MarginBottom": 24,
+        "Width": "*",
+        "Source": "separator.png"
+      },
+
+      //table
+      {
+        "Name": "mainTable",
+        "BlockType": "table",
+        "Margin": "{MarginTable}",
+        "TableOptions": {
+          "ItemsSource": "{Session.Drivers}",
+          "RowSpacing": 12,
+          "ColSpacing": 16,
+          "HeaderTemplate": {
+            "BlockType": "text",
+            "MarginBottom": 8,
+            "Style": "TableColumnHeaderStyle"
+          },
+          "Columns": [
+            //position
+            {
+              "Header": "",
+              "Template": {
+                "BlockType": "component",
+                "Component": "PositionCellComponent",
+                "ComponentOptions": {
+                  "Vars": {
+                    "position": "{Item.PositionString}"
+                  }
+                }
+              }
+            },
+
+            //driver line
+            {
+              "Header": "",
+              "WidthStretch": true,
+              "Template": {
+                "BlockType": "component",
+                "Component": "DriverLineCellComponent"
+              }
+            },
+
+            //time
+            {
+              "Header": "[Time]",
+              "Template": {
+                "BlockType": "dock",
+                "Padding": "20, 0",
+                "VerticalAlignment": "Center",
+                "HorizontalAlignment": "Center",
+                "Background": "{BackgroundDefault}",
+                "Items": [
+                  {
+                    "BlockType": "text",
+                    "Source": "{Item.Time}",
+                    "VerticalAlignment": "Center",
+                    "HorizontalAlignment": "Right",
+                    "TextOptions": {
+                      "FontName": "{FontNameDefault}",
+                      "FontSize": 28,
+                      "HorizontalAlignment": "Center"
+                    },
+                    "Triggers": [
+                      {
+                        "Condition": "{Item.Position, Converter=NumberEquals, Parameter=1}",
+                        "Setters": [
+                          {
+                            "Property": "Foreground",
+                            "Value": "{FastestLapQualSelectedForeground}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+
+            //Q1 time
+            {
+              "Header": "Q1",
+              "Template": {
+                "BlockType": "dock",
+                "Padding": "18, 8",
+                "MarginLeft": 8,
+                "VerticalAlignment": "Center",
+                "HorizontalAlignment": "Center",
+                "Background": "{BackgroundDefault}",
+                "Items": [
+                  {
+                    "BlockType": "text",
+                    "Source": "{Item.QualQ1Time}",
+                    "VerticalAlignment": "Center",
+                    "HorizontalAlignment": "Center",
+                    "TextOptions": {
+                      "FontName": "{FontNameDefault}",
+                      "FontSize": 26,
+                      "HorizontalAlignment": "Center"
+                    }
+                  }
+                ]
+              }
+            },
+
+            //Q2 time
+            {
+              "Header": "Q2",
+              "Template": {
+                "BlockType": "dock",
+                "Padding": "18, 8",
+                "VerticalAlignment": "Center",
+                "HorizontalAlignment": "Center",
+                "Background": "{BackgroundDefault}",
+                "Items": [
+                  {
+                    "BlockType": "text",
+                    "Source": "{Item.QualQ2Time}",
+                    "VerticalAlignment": "Center",
+                    "HorizontalAlignment": "Center",
+                    "TextOptions": {
+                      "FontName": "{FontNameDefault}",
+                      "FontSize": 26,
+                      "HorizontalAlignment": "Center"
+                    }
+                  }
+                ]
+              }
+            },
+
+            //Q3 time
+            {
+              "Header": "Q3",
+              "Template": {
+                "BlockType": "dock",
+                "Padding": "18, 8",
+                "MarginRight": 8,
+                "VerticalAlignment": "Center",
+                "HorizontalAlignment": "Center",
+                "Background": "{BackgroundDefault}",
+                "Items": [
+                  {
+                    "BlockType": "text",
+                    "Source": "{Item.QualQ3Time}",
+                    "VerticalAlignment": "Center",
+                    "HorizontalAlignment": "Center",
+                    "TextOptions": {
+                      "FontName": "{FontNameDefault}",
+                      "FontSize": 26,
+                      "HorizontalAlignment": "Center"
+                    }
+                  }
+                ]
+              }
+            },
+
+            //tyres
+            {
+              "Header": "",
+              "Template": {
+                "BlockType": "dock",
+                "Padding": "8, 0",
+                "VerticalAlignment": "Center",
+                "HorizontalAlignment": "Center",
+                "Background": "{BackgroundDefault}",
+                "Items": [
+                  {
+                    "BlockType": "image",
+                    "Source": "tyres/tyres_{Item.FastestLapTyres}.png",
+                    "VerticalAlignment": "Center",
+                    "HorizontalAlignment": "Right",
+                    "Height": 34,
+                    "Width": 34
+                  }
+                ]
+              }
+            },
+
+            //laps
+            {
+              "Header": "[Laps]",
+              "Template": {
+                "BlockType": "dock",
+                "Padding": "16, 0",
+                "MarginLeft": 12,
+                "Background": "{BackgroundDefault}",
+                "HorizontalAlignment": "Center",
+                "Items": [
+                  {
+                    "BlockType": "text",
+                    "Source": "{Item.LapsCount, Converter=NumberZeroToEmpty}",
+                    "HorizontalAlignment": "Center",
+                    "VerticalAlignment": "Center",
+                    "TextOptions": {
+                      "FontName": "{FontNameDefault}",
+                      "FontSize": 24,
+                      "HorizontalAlignment": "Center"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
